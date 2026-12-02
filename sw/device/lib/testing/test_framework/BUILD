@@ -43,6 +43,7 @@ cc_library(
 cc_library(
     name = "status_headers",
     hdrs = ["status.h"],
+    srcs = ["empty.c"],
 )
 
 cc_library(

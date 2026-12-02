@@ -64,7 +64,7 @@ rust_bindgen_library(
     bindgen_flags = [
         "--allowlist-var=SRAM_MAGIC_SP_.*",
     ],
-    cc_lib = "//sw/device/silicon_creator/manuf/lib:sram_start_headers",
+    cc_lib = "//sw/device/silicon_creator/manuf/lib:sram_start",
     header = "//sw/device/silicon_creator/manuf/lib:sram_start.h",
     rustc_flags = [
         "--allow=non_snake_case",

@@ -357,6 +357,7 @@ cc_library(
         "multibits.h",
         "multibits_asm.h",
     ],
+    srcs = ["empty.c"],
 )
 
 dual_cc_library(
