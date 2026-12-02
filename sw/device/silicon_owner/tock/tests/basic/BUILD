@@ -13,12 +13,15 @@ rust_binary(
     srcs = [
         "src/basic.rs",
     ],
+    rustc_flags = ["-Clink-arg=-nostdlib"],
     # We specifically restrict our build target to the OpenTitan
     # CPU because libtock does not support an x86_64 target.
     target_compatible_with = [PAVONA_CPU],
     deps = [
-        "//sw/device/silicon_owner/tock/apps:single_app_layout",
         "@libtock",
+    ],
+    link_deps = [
+        "//sw/device/silicon_owner/tock/apps:single_app_layout",
     ],
 )
 

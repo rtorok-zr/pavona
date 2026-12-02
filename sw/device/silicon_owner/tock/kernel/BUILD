@@ -26,7 +26,7 @@ cc_library(
 rust_binary(
     name = "kernel",
     srcs = [
-        "src/acc.rs",
+        "src/otbn.rs",
         "src/io.rs",
         "src/main.rs",
     ],
@@ -44,8 +44,6 @@ rust_binary(
     # CPU because tock does not support an x86_64 target.
     target_compatible_with = [PAVONA_CPU],
     deps = [
-        ":layout",
-        ":nostartfiles",
         "@tock//arch/rv32i",
         "@tock//boards/components",
         "@tock//capsules/aes_gcm:capsules-aes-gcm",
@@ -55,6 +53,10 @@ rust_binary(
         "@tock//chips/lowrisc",
         "@tock//kernel",
         "@tock//libraries/tock-tbf",
+    ],
+    link_deps = [
+        ":layout",
+        ":nostartfiles",
     ],
 )
 
